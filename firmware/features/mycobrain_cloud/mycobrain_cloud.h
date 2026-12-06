@@ -1,41 +1,53 @@
-// MycoBrain global cloud uplink: AWS IoT Core over MQTT/TLS.
-//
-// Topics (thing = AWS IoT thing name, provisioned into NVS):
-//   up   mycosoft/devices/{thing}/presence    retained JSON; LWT = {"status":"offline"}
-//   up   mycosoft/devices/{thing}/mdp/frames  {"frame_b64": base64(raw MDP v1 payload)}
-//   down mycosoft/devices/{thing}/cmd         {"frame_b64": ...} -> CommandHandler
-//
-// Certificates are never compiled in. They live in NVS namespace "mycocloud" and are
-// written over USB serial with the "cloud ..." line commands (see handleSerialLine).
+// Generic cloud/USB source candidate. Installed target and board are UNVERIFIED.
 #pragma once
-
 #include <Arduino.h>
+#include "mycobrain_cloud_policy.h"
 
 namespace mycocloud {
-
+// Kept for source compatibility only: opaque MDP downlinks are never executed.
 using CommandHandler = void (*)(const uint8_t* mdp, uint16_t len);
+using TrustedClock = int64_t (*)();  // UTC milliseconds; negative means unavailable.
 
-// Loads NVS config. Returns false when the device has not been provisioned.
-bool begin(CommandHandler onCommand, const char* firmwareVersion);
+// Bind only an owner-verified synchronized clock, before begin(). No clock
+// trust is inferred from uptime, browser input or a plausible system date.
+bool bindTrustedClock(TrustedClock clock);
 
-// Call every loop iteration. Handles reconnect with exponential backoff + jitter,
-// flushes the offline ring buffer, and services the MQTT client.
+// Reads existing owner-provisioned NVS credentials; never writes them.
+// Unknown/missing profile fails closed. The bundled MQTT profile must be
+// explicitly selected as "legacy-mdp-qos0-v1". It is not telemetry.v1 or proof
+// of a qualified target. CSR/customer credential enrollment is not bound here.
+// Optional "telemetry-qos1-v1" additionally requires the explicit reviewed
+// MYCOCLOUD_ENABLE_ESP_MQTT_V44 source opt-in and real broker PUBACK adapter.
+bool begin(CommandHandler unusedLegacyHandler, const char* firmwareVersion);
+
+// Sampling-safe: performs no network, filesystem, MQTT work or queue flushing.
 void loop(uint32_t nowMs);
 
-// Publishes a raw (COBS-decoded) MDP v1 payload. Buffers in RAM while offline;
-// the oldest frame is dropped when the buffer is full.
+// Explicit legacy /mdp/frames QoS0 compatibility. True means RAM-enqueued,
+// never broker/cloud receipt, execution ACK or durable storage. No lock wait.
 bool publishMdp(const uint8_t* mdp, uint16_t len);
+
+// Capture once, then pass this same observation to queueTelemetry and/or USB.
+// Capture/queue are bounded, non-waiting and do no network, serial or flash I/O.
+// Keep the observation storage outside an ISR/small task stack.
+policy::Error captureTelemetry(const policy::Reading*, size_t count,
+                               int64_t trustedMeasurementUnixMs,
+                               policy::Observation& observation);
+policy::Error queueTelemetry(const policy::Observation& observation);
+policy::Error emitTelemetry(const policy::Observation& observation);
+
+// Explicit SOURCE-CANDIDATE USB profile. Caller supplies typed readings and
+// verified UTC measurement time. Emits telemetry.v1 NDJSON, not raw-MDP-derived
+// readings. Convenience serial-only capture; use the shared-observation API
+// above when publishing the same observation to MQTT and serial.
+// USB Stream writes may block: call from an owner worker, never a sampling ISR.
+policy::Error emitTelemetry(const policy::Reading* readings, size_t count,
+                            int64_t trustedMeasurementUnixMs);
 
 bool isProvisioned();
 bool isConnected();
 
-// USB serial provisioning. Returns true if the line was a "cloud" command.
-//   cloud status
-//   cloud set endpoint <host>      e.g. a314h9xu8rhvfs-ats.iot.us-east-1.amazonaws.com
-//   cloud set thing <thing-name>
-//   cloud set port <443|8883>      443 uses ALPN x-amzn-mqtt-ca (works where 8883 is blocked)
-//   cloud pem <ca|cert|key>        then PEM lines, terminated by "cloud pem end"
-//   cloud clear
+// Exact read-only queries: "cloud status" and "cloud identity".
+// cloud set/pem/clear always reject. No credential loader or claim proof.
 bool handleSerialLine(const char* line);
-
 }  // namespace mycocloud

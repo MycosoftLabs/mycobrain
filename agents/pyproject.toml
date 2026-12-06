@@ -1,7 +1,7 @@
 [project]
 name = "mycobrain-agent"
 version = "1.0.0"
-description = "Unified host agent for MycoBrain devices (Jetson / Pi / standalone). HTTP on :8787, MQTT to mycosoft.com."
+description = "Outbound customer MycoBrain bridge with explicit serial profiles and per-host TLS identity."
 authors = [
     { name = "Mycosoft", email = "mycosoft.inc@gmail.com" },
 ]
@@ -18,6 +18,7 @@ dependencies = [
     "pydantic-settings>=2.4",
     "PyJWT[crypto]>=2.9",
     "cryptography>=43.0",
+    "rfc8785>=0.1.4,<0.2",
     "structlog>=24.4",
     "anyio>=4.4",
     "websockets>=12.0",
@@ -42,6 +43,7 @@ pi = [
 
 [project.scripts]
 mycobrain-agent = "mycobrain_agent.__main__:main"
+mycosoft-bridge = "mycobrain_agent.customer_bridge.cli:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
