@@ -1,0 +1,144 @@
+{
+  "scope": "portable host policy and actual optional adapter control flow with socket-free SDK fixtures",
+  "firmware_target_built": false,
+  "hardware_qualified": false,
+  "network_used": false,
+  "durable_flash_implemented": false,
+  "compiler": {
+    "path": "D:\\myco-dirtnet-c2-tools-20261205\\zig-x86_64-windows-0.15.2\\zig.exe",
+    "version": "0.15.2",
+    "exe_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018"
+  },
+  "commands": [
+    [
+      "D:\\myco-dirtnet-c2-tools-20261205\\zig-x86_64-windows-0.15.2\\zig.exe",
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\policy_test.cpp",
+      "-o",
+      "D:\\myco-dirtnet-c2-tools-20261205\\firmware-policy-results\\policy_test.exe"
+    ],
+    [
+      "D:\\myco-dirtnet-c2-tools-20261205\\zig-x86_64-windows-0.15.2\\zig.exe",
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud",
+      "-DMYCOCLOUD_ENABLE_ESP_MQTT_V44=1",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\stubs",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\esp_mqtt_test.cpp",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud\\mycobrain_cloud_esp_mqtt.cpp",
+      "-o",
+      "D:\\myco-dirtnet-c2-tools-20261205\\firmware-policy-results\\esp_mqtt_test.exe"
+    ],
+    [
+      "D:\\myco-dirtnet-c2-tools-20261205\\zig-x86_64-windows-0.15.2\\zig.exe",
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\stubs",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\module_test.cpp",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud\\mycobrain_cloud.cpp",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud\\mycobrain_cloud_esp_mqtt.cpp",
+      "-o",
+      "D:\\myco-dirtnet-c2-tools-20261205\\firmware-policy-results\\module_test.exe"
+    ],
+    [
+      "D:\\myco-dirtnet-c2-tools-20261205\\zig-x86_64-windows-0.15.2\\zig.exe",
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud",
+      "-DMYCOCLOUD_ENABLE_ESP_MQTT_V44=1",
+      "-I",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\stubs",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\tests\\device_cloud\\module_test.cpp",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud\\mycobrain_cloud.cpp",
+      "D:\\myco-dirtnet-c2-mycobrain-20261205\\firmware\\features\\mycobrain_cloud\\mycobrain_cloud_esp_mqtt.cpp",
+      "-o",
+      "D:\\myco-dirtnet-c2-tools-20261205\\firmware-policy-results\\module_typed_test.exe"
+    ]
+  ],
+  "results": [
+    {
+      "suite": "portable_policy",
+      "checks": 98
+    },
+    {
+      "suite": "esp_mqtt_mock_control",
+      "checks": 41
+    },
+    {
+      "suite": "module_unknown",
+      "checks": 33
+    },
+    {
+      "suite": "module_legacy",
+      "checks": 33
+    },
+    {
+      "suite": "module_typed-disabled",
+      "checks": 33
+    },
+    {
+      "suite": "module_typed-enabled",
+      "checks": 37
+    }
+  ],
+  "checks": 275,
+  "source_sha256": {
+    "features\\mycobrain_cloud\\mycobrain_cloud.cpp": "d3b9eb204a79b42474df7bad7428ccd04986b812c175c998a831f89c7377090a",
+    "features\\mycobrain_cloud\\mycobrain_cloud.h": "4d2ad7b9c89100253ad26810f4e020f5c20cabe41331cebd45c58720247fd9ed",
+    "features\\mycobrain_cloud\\mycobrain_cloud_esp_mqtt.cpp": "e4ea8a5a132775b027988c376fa046c53a0631194b713c34eb67e048b6426c25",
+    "features\\mycobrain_cloud\\mycobrain_cloud_esp_mqtt.h": "c3b7726dc0d84c80a95abc8a9dc67b0626f16f8e1c530ef833951ceb01bb592c",
+    "features\\mycobrain_cloud\\mycobrain_cloud_policy.h": "f41c272fbeeb04260b370164cd04b9a0e225b9e3def8dcac6f3792b67fd5ba39",
+    "features\\mycobrain_cloud\\README.md": "672909bfcca05a4cb3d398746b78ab1864bd6aa022a5b015489db1ba1ecf200b",
+    "tests\\device_cloud\\esp_mqtt_test.cpp": "e50af07f283786c0d4d6585f8d4275bf2e91bfc0d7c33453f9973d5b88da9e4a",
+    "tests\\device_cloud\\module_test.cpp": "6243c4f70f15d463ef3d884e4a29dbc3920eec6418f480525930c89d1dd62640",
+    "tests\\device_cloud\\policy_test.cpp": "beb142eb7db5b85ac25cd9b92a143b41d37d447e2741cc84b176a33be2dee6f5",
+    "tests\\device_cloud\\run_host_tests.py": "7ca7fecf2e9b8026d9a5f1b55cda10a5250c52dc63bfeca5424f7dbf96938e0b",
+    "tests\\device_cloud\\stubs\\Arduino.h": "6e49e1d4bf40698f25ab42990820f70815f8583cb7cc2fcd857ee29e4877bd65",
+    "tests\\device_cloud\\stubs\\esp_idf_version.h": "9302b60899b13fdbd319c70e77cf7943585ab36c43a829d3444c0f1113622140",
+    "tests\\device_cloud\\stubs\\esp_random.h": "7d54c8346ff62a34318714dc732541d86556aa128967a789dcd7e434b1be3f26",
+    "tests\\device_cloud\\stubs\\freertos\\FreeRTOS.h": "e1f67355bbdc21c405996dbd8f3a92c8a47b73f6cc54a913c7f41a5fc6f40653",
+    "tests\\device_cloud\\stubs\\freertos\\queue.h": "3748af912ebe0b3b51462631d68e9d061aea3e8a60940515b1f6b4da93c1c91a",
+    "tests\\device_cloud\\stubs\\freertos\\semphr.h": "6e761fb17e3021a137a6f79e76d64760e3e1ff554d4d10f7409c8112acee6f8f",
+    "tests\\device_cloud\\stubs\\freertos\\task.h": "6f2320c25c06c1de6360d80a2c1ce0af95006ad9599fc4aff1235871db28160e",
+    "tests\\device_cloud\\stubs\\mbedtls\\base64.h": "25500587da76885960a1cc3e1a976f7096aa1ff666a31700efb5c8f408c2b263",
+    "tests\\device_cloud\\stubs\\mqtt_client.h": "02b87ab9e8bccc7dc6f6f6642982964844773d2a1d37e5ee87ebc83d3f15a470",
+    "tests\\device_cloud\\stubs\\Preferences.h": "b538045e3a5443bc921502fa99a097d722a8db454a4f4333d2826b1956f7701e",
+    "tests\\device_cloud\\stubs\\PubSubClient.h": "25adcaaa26b590c50060eb7b5c5394f4b5bc01addd3b8e6617c3244f12620e05",
+    "tests\\device_cloud\\stubs\\WiFi.h": "ce34a10cfda9ffe2d9d86016baf96b5cd048c0540844cb28c6ed80dee2570156",
+    "tests\\device_cloud\\stubs\\WiFiClientSecure.h": "35e0395f2d7bfd5ac15f73baa74cbdaa029c916d3fb663db3c4b361b9a2ca3f0"
+  },
+  "reviewed_sdk": {
+    "package_version": "3.20017.241212+sha.dcc1105b",
+    "mqtt_client_header_sha256": "4ebeb9bc03357ebe9f1569072ec5ed6e091141622d5e376c3524dbead61268c0",
+    "compiled_against_sdk": false
+  }
+}

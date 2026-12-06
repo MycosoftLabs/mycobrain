@@ -1,4 +1,14 @@
-# mycobrain-agent
+# MycoBrain customer bridge
+
+The default `mycobrain-agent` entrypoint now runs the outbound-only
+`mycosoft-bridge` CLI. Read [CUSTOMER_BRIDGE.md](CUSTOMER_BRIDGE.md) for the C2
+source boundary, explicit trust/profile configuration, unavailable integration
+gaps and socket-free checks. No customer command starts the old listener.
+
+The following guide is retained developer history. Its listener topology and
+old installer invocation do not describe the current customer entrypoint.
+
+## Archived developer agent guide
 
 Unified Python host agent for every MycoBrain compute companion — Jetson (Orin or legacy), Raspberry Pi, or standalone PC over USB.
 
